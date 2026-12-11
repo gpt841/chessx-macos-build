@@ -29,7 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          PAGE="https://tmpfiles.org/wDALFe09iy1y/chessx-src2.tar.gz"
+          PAGE="https://tmpfiles.org/wyA2FJtYAtnO/chessx-src4.tar.gz"
           DIRECT=$(curl -fsSL "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -1)
           test -n "$DIRECT"
           echo "source: $DIRECT"
@@ -41,6 +41,8 @@ jobs:
           test -f src/scripts/build_app.sh
           test -f src/Resources/AppIcon.icns
           test -f src/Resources/Info.plist
+          test -f src/Sources/ChessXCore/BoardScanner.swift
+          test -f src/Tests/ChessXCoreTests/RecognitionTests.swift
 
       - name: Install Stockfish
         run: |
@@ -92,6 +94,8 @@ jobs:
             codesign --verify --deep --strict /tmp/chessx-dmg/ChessX.app
             echo "== bundle id =="
             /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' /tmp/chessx-dmg/ChessX.app/Contents/Info.plist
+            echo "== version =="
+            /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /tmp/chessx-dmg/ChessX.app/Contents/Info.plist
             echo "== engine uci =="
             printf 'uci\nquit\n' | /tmp/chessx-dmg/ChessX.app/Contents/Resources/Engine/stockfish | grep '^id name'
             hdiutil detach /tmp/chessx-dmg
