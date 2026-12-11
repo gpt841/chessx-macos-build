@@ -29,11 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          PAGE="https://tmpfiles.org/wYAvOEbb6QIS/chessx-src9.tar.gz"
-          DIRECT=$(curl -fsSL "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -1)
-          test -n "$DIRECT"
-          echo "source: $DIRECT"
-          curl -fsSL "$DIRECT" -o /tmp/chessx-src.tar.gz
+          curl -fsSL "https://chessx-download-rwqigr.freebuff.site/chessx-src9.tar.gz" -o /tmp/chessx-src.tar.gz
           file /tmp/chessx-src.tar.gz | grep -q 'gzip compressed data'
           mkdir -p src
           tar -xzf /tmp/chessx-src.tar.gz -C src
@@ -101,20 +97,6 @@ jobs:
             hdiutil detach /tmp/chessx-dmg
           } 2>&1 | tee ci-report.txt
 
-      - name: Publish latest release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if gh release view v1.1.0 >/dev/null 2>&1; then
-            gh release upload v1.1.0 src/build/ChessX.dmg --clobber
-          else
-            gh release create v1.1.0 src/build/ChessX.dmg \
-              --title "ChessX 1.1.0" \
-              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later." \
-              --latest
-          fi
-
       - name: Smoke launch
         run: |
           set -uo pipefail
@@ -126,6 +108,23 @@ jobs:
             pkill -x ChessX || true
           else
             echo "ChessX did not stay running" | tee -a ci-report.txt
+            exit 1
+          fi
+
+      - name: Publish latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' src/Resources/Info.plist)
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" src/build/ChessX.dmg --clobber
+          else
+            gh release create "$TAG" src/build/ChessX.dmg \
+              --title "ChessX $VERSION" \
+              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later." \
+              --latest
           fi
 
       - name: Upload DMG
