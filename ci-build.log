@@ -1,0 +1,513 @@
+Building for debugging...
+[0/12] /Users/runner/work/chessx-macos-build/chessx-macos-build/src/.build/arm64-apple-macosx/debug/ChessXPackageTests.derived/runner.swift
+[1/12] Write sources
+[4/12] Write ChessX-entitlement.plist
+[5/12] Write sources
+[6/12] Write swift-version--79AA4F9932D1E87A.txt
+[8/22] Emitting module ChessXCore
+[9/26] Compiling ChessXCore MoveSelection.swift
+[10/26] Compiling ChessXCore Position.swift
+[11/26] Compiling ChessXCore SyntheticPlayers.swift
+[12/26] Compiling ChessXCore UCI.swift
+[13/26] Compiling ChessXCore ChessTypes.swift
+[14/26] Compiling ChessXCore Detectors.swift
+[15/26] Compiling ChessXCore EngineConfig.swift
+[16/26] Compiling ChessXCore Evaluation.swift
+[17/26] Compiling ChessXCore GameSimulator.swift
+[18/26] Compiling ChessXCore LabRunner.swift
+[19/26] Compiling ChessXCore Math.swift
+[20/26] Compiling ChessXCore Metrics.swift
+[21/26] Compiling ChessXCore MoveGeneration.swift
+[22/41] Compiling ChessXCoreTests RulesTests.swift
+[23/41] Emitting module ChessXCoreTests
+[24/41] Compiling ChessXCoreTests EngineAndLabTests.swift
+[25/43] Emitting module ChessXPackageTests
+[26/43] Compiling ChessXPackageTests runner.swift
+[26/43] Write Objects.LinkFileList
+[27/43] Linking ChessXPackageTests
+[29/43] Compiling ChessX BoardTracker.swift
+[30/43] Compiling ChessX PieceMemory.swift
+[31/43] Compiling ChessX RecognitionController.swift
+[32/43] Compiling ChessX ScreenCapture.swift
+[33/43] Compiling ChessX AppSettings.swift
+[34/43] Emitting module ChessX
+[35/43] Compiling ChessX AppModel.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[36/43] Compiling ChessX ChessXApp.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[37/43] Compiling ChessX StockfishEngine.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[38/43] Compiling ChessX LabModel.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[39/43] Compiling ChessX LabView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[40/43] Compiling ChessX BoardDetector.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[41/48] Compiling ChessX Theme.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:172:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+170 |                             }
+171 |                             .frame(width: 150)
+172 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+173 |                                 model.restartRecognition()
+174 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:190:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+188 |                             .font(Typography.body)
+189 |                             .foregroundColor(Palette.ink)
+190 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+191 |                                 model.restartRecognition()
+192 |                             }
+[42/48] Compiling ChessX FloatingPanelView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:172:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+170 |                             }
+171 |                             .frame(width: 150)
+172 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+173 |                                 model.restartRecognition()
+174 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:190:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+188 |                             .font(Typography.body)
+189 |                             .foregroundColor(Palette.ink)
+190 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+191 |                                 model.restartRecognition()
+192 |                             }
+[43/48] Compiling ChessX MiniBoardView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:172:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+170 |                             }
+171 |                             .frame(width: 150)
+172 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+173 |                                 model.restartRecognition()
+174 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:190:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+188 |                             .font(Typography.body)
+189 |                             .foregroundColor(Palette.ink)
+190 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+191 |                                 model.restartRecognition()
+192 |                             }
+[44/48] Compiling ChessX PositionEditorView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:172:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+170 |                             }
+171 |                             .frame(width: 150)
+172 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+173 |                                 model.restartRecognition()
+174 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:190:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+188 |                             .font(Typography.body)
+189 |                             .foregroundColor(Palette.ink)
+190 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+191 |                                 model.restartRecognition()
+192 |                             }
+[45/48] Compiling ChessX SettingsView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:172:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+170 |                             }
+171 |                             .frame(width: 150)
+172 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+173 |                                 model.restartRecognition()
+174 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:190:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+188 |                             .font(Typography.body)
+189 |                             .foregroundColor(Palette.ink)
+190 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+191 |                                 model.restartRecognition()
+192 |                             }
+[45/48] Write Objects.LinkFileList
+[46/48] Linking ChessX
+[47/48] Applying ChessX
+Build complete! (31.91s)
+Test Suite 'All tests' started at 2026-12-11 00:56:56.772.
+Test Suite 'ChessXPackageTests.xctest' started at 2026-12-11 00:56:56.774.
+Test Suite 'DetectorTests' started at 2026-12-11 00:56:56.774.
+Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.005 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' passed (0.001 seconds).
+Test Suite 'DetectorTests' passed at 2026-12-11 00:56:56.781.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'LabFlowTests' started at 2026-12-11 00:56:56.781.
+Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' started.
+Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (1.426 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' started.
+Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' started.
+Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.052 seconds).
+Test Suite 'LabFlowTests' passed at 2026-12-11 00:56:58.260.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.479 (1.479) seconds
+Test Suite 'MetricsTests' started at 2026-12-11 00:56:58.260.
+Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' started.
+Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' started.
+Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' started.
+Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' passed (0.000 seconds).
+Test Suite 'MetricsTests' passed at 2026-12-11 00:56:58.261.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'RulesTests' started at 2026-12-11 00:56:58.261.
+Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' started.
+Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' started.
+Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' started.
+Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' started.
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.040 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' started.
+Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' started.
+Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' started.
+Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.722 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' started.
+Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' started.
+Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.067 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' started.
+Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' started.
+Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.071 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' started.
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (3.749 seconds).
+Test Suite 'RulesTests' passed at 2026-12-11 00:57:02.917.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 4.655 (4.656) seconds
+Test Suite 'SelectionTests' started at 2026-12-11 00:57:02.917.
+Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' passed (0.009 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.054 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.171 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.260 seconds).
+Test Suite 'SelectionTests' passed at 2026-12-11 00:57:03.411.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.494 (0.494) seconds
+Test Suite 'UCIParserTests' started at 2026-12-11 00:57:03.411.
+Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesCentipawnScoreWithBounds]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesCentipawnScoreWithBounds]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' passed (0.000 seconds).
+Test Suite 'UCIParserTests' passed at 2026-12-11 00:57:03.413.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'ChessXPackageTests.xctest' passed at 2026-12-11 00:57:03.413.
+	 Executed 35 tests, with 0 failures (0 unexpected) in 6.636 (6.639) seconds
+Test Suite 'All tests' passed at 2026-12-11 00:57:03.413.
+	 Executed 35 tests, with 0 failures (0 unexpected) in 6.636 (6.640) seconds
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests passed after 0.001 seconds.
+== ChessX build ==
+-- Compiling (release)…
+Building for production...
+[0/5] Write sources
+[2/5] Write swift-version--79AA4F9932D1E87A.txt
+[4/6] Compiling ChessXCore ChessTypes.swift
+[5/7] Compiling ChessX AppModel.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:172:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+170 |                             }
+171 |                             .frame(width: 150)
+172 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+173 |                                 model.restartRecognition()
+174 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:190:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+188 |                             .font(Typography.body)
+189 |                             .foregroundColor(Palette.ink)
+190 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+191 |                                 model.restartRecognition()
+192 |                             }
+[5/7] Write Objects.LinkFileList
+[6/7] Linking ChessX
+Build of product 'ChessX' complete! (31.37s)
+-- Assembling ChessX.app…
+-- Signing (ad hoc)…
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.app/Contents/Resources/Engine/stockfish: replacing existing signature
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.app: replacing existing signature
+-- Checking the bundled engine…
+   id name Stockfish 19
+
+Built: /Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.app
+Next:  ./scripts/make_dmg.sh
+== ChessX DMG ==
+-- Creating disk image…
+hdiutil: verify: checksum of "/Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.dmg" is VALID
+
+Created: /Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.dmg ( 81M)
+Open it with:  open "/Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.dmg"
