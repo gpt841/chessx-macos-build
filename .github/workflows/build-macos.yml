@@ -29,7 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          PAGE="https://tmpfiles.org/wyA2FJtYAtnO/chessx-src4.tar.gz"
+          PAGE="https://tmpfiles.org/wVAqFatHHMFi/chessx-src5.tar.gz"
           DIRECT=$(curl -fsSL "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -1)
           test -n "$DIRECT"
           echo "source: $DIRECT"
