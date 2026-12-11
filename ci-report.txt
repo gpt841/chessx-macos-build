@@ -4,23 +4,23 @@ src/build/ChessX.dmg: zlib compressed data
 Checksumming Protective Master Boot Record (MBR : 0)…
 Protective Master Boot Record (MBR :: verified   CRC32 $B19E76CD
 Checksumming GPT Header (Primary GPT Header : 1)…
- GPT Header (Primary GPT Header : 1): verified   CRC32 $D0E4C404
+ GPT Header (Primary GPT Header : 1): verified   CRC32 $D5770B52
 Checksumming GPT Partition Data (Primary GPT Table : 2)…
-GPT Partition Data (Primary GPT Tabl: verified   CRC32 $C01EB59B
+GPT Partition Data (Primary GPT Tabl: verified   CRC32 $1D86A119
 Checksumming  (Apple_Free : 3)…
                     (Apple_Free : 3): verified   CRC32 $00000000
 Checksumming disk image (Apple_APFS : 4)…
-         disk image (Apple_APFS : 4): verified   CRC32 $5E301807
+         disk image (Apple_APFS : 4): verified   CRC32 $40868659
 Checksumming  (Apple_Free : 5)…
                     (Apple_Free : 5): verified   CRC32 $00000000
 Checksumming GPT Partition Data (Backup GPT Table : 6)…
-GPT Partition Data (Backup GPT Table: verified   CRC32 $C01EB59B
+GPT Partition Data (Backup GPT Table: verified   CRC32 $1D86A119
 Checksumming GPT Header (Backup GPT Header : 7)…
-  GPT Header (Backup GPT Header : 7): verified   CRC32 $8DB220EF
-verified   CRC32 $DBACF66B
+  GPT Header (Backup GPT Header : 7): verified   CRC32 $8821EFB9
+verified   CRC32 $94A4C491
 hdiutil: verify: checksum of "src/build/ChessX.dmg" is VALID
 == mount ==
-expected   CRC32 $DBACF66B
+expected   CRC32 $94A4C491
 /dev/disk5          	GUID_partition_scheme          	
 /dev/disk5s1        	Apple_APFS                     	
 /dev/disk6          	EF57347C-0000-11AA-AA11-0030654	
@@ -38,53 +38,53 @@ com.chessx.app
 id name Stockfish 19
 "disk5" ejected.
 ChessX stayed running
-2026-12-11 02:35:42.748 Df ChessX[2569:2d92] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
-2026-12-11 02:35:42.934 A  ChessX[2569:2d92] (CoreFoundation) Loading Preferences From System CFPrefsD
-2026-12-11 02:35:42.936 Df ChessX[2569:2d92] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.gms.availability.notification
-2026-12-11 02:35:42.936 Df ChessX[2569:2d92] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.os-eligibility-domain.change.greymatter
-2026-12-11 02:35:42.936 Df ChessX[2569:2d92] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.language.changed
-2026-12-11 02:35:42.936 Df ChessX[2569:2d92] [com.apple.WritingTools:Default] isAvailable value changed: featureEnabled = true, isMDMAllowed = true, gmAvailable (current) = false
-2026-12-11 02:35:42.937 A  ChessX[2569:2d92] (CoreFoundation) Loading Preferences From User CFPrefsD
-2026-12-11 02:35:42.951 Df ChessX[2569:2d92] [com.apple.AppKit:Appearance] NSApp cache appearance:
+2026-12-11 02:39:49.207 Df ChessX[2758:2cf1] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-11 02:39:49.427 A  ChessX[2758:2cf1] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-11 02:39:49.429 Df ChessX[2758:2cf1] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.gms.availability.notification
+2026-12-11 02:39:49.429 Df ChessX[2758:2cf1] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.os-eligibility-domain.change.greymatter
+2026-12-11 02:39:49.429 Df ChessX[2758:2cf1] [com.apple.GenerativeModels:availability] registering darwin observer for name: com.apple.language.changed
+2026-12-11 02:39:49.429 Df ChessX[2758:2cf1] [com.apple.WritingTools:Default] isAvailable value changed: featureEnabled = true, isMDMAllowed = true, gmAvailable (current) = false
+2026-12-11 02:39:49.430 A  ChessX[2758:2cf1] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-11 02:39:49.440 Df ChessX[2758:2cf1] [com.apple.AppKit:Appearance] NSApp cache appearance:
 -NSRequiresAquaSystemAppearance: 0
 -appearance: (null)
--effectiveAppearance: <NSCompositeAppearance: 0x600001bd59e0
+-effectiveAppearance: <NSCompositeAppearance: 0x6000025bd8c0
  (
-    "<NSAquaAppearance: 0x600001bd5b00>",
-    "<NSSystemAppearance: 0x600001bd1290>"
+    "<NSAquaAppearance: 0x6000025bd830>",
+    "<NSSystemAppearance: 0x6000025b0480>"
 )>
-2026-12-11 02:35:42.960 A  ChessX[2569:2d92] (CoreFoundation) Loading Preferences From User CFPrefsD
-2026-12-11 02:35:42.961 A  ChessX[2569:2d92] (CoreFoundation) Loading Preferences From User CFPrefsD
-2026-12-11 02:35:42.971 A  ChessX[2569:2da3] (libsystem_info.dylib) Membership API: translate identifier
-2026-12-11 02:35:42.986 Df ChessX[2569:2da3] [com.apple.xpc:connection] [0x6000016d00f0] activating connection: mach=true listener=false peer=false name=com.apple.dock.fullscreen
-2026-12-11 02:35:42.997 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x6000015c1100] activating connection: mach=true listener=false peer=false name=com.apple.fonts
-2026-12-11 02:35:43.016 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x151e1bcb0] activating connection: mach=true listener=false peer=false name=com.apple.appkit.restoration_storage
-2026-12-11 02:35:43.017 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x6000016d01e0] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.appleevents
-2026-12-11 02:35:43.018 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x1530054c0] Channel could not return listener port.
-2026-12-11 02:35:43.019 Df ChessX[2569:2d92] [com.apple.processmanager:front-35286506] SignalReady: pid=2569 asn=0x0-0x29029
-2026-12-11 02:35:43.019 Df ChessX[2569:2d92] [com.apple.processmanager:front-35286506] SIGNAL: pid=2569 asn=0x0x-0x29029
-2026-12-11 02:35:43.020 A  ChessX[2569:2d92] (CoreFoundation) Loading Preferences From System CFPrefsD
-2026-12-11 02:35:43.055 Df ChessX[2569:2d92] [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) Restoring windows
-2026-12-11 02:35:43.056 Df ChessX[2569:2d92] [com.apple.AppKit:StateRestoration] -[NSApplication _reopenWindowsAsNecessaryIncludingRestorableState:withFullFidelity:completionHandler:] shouldRestoreState=1 hasPersistentStateToRestore=0 shouldStillRestoreStateAfterPrompting=0
-2026-12-11 02:35:43.056 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x6000016d04b0] activating connection: mach=true listener=false peer=false name=com.apple.window_proxies
-2026-12-11 02:35:43.056 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x6000016d04b0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-11 02:35:43.103 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x151e390c0] activating connection: mach=true listener=false peer=false name=com.apple.windowmanager.server
-2026-12-11 02:35:43.114 A  ChessX[2569:2d92] (CoreFoundation) Loading Preferences From User CFPrefsD
-2026-12-11 02:35:43.241 Df ChessX[2569:2db9] [com.apple.CoreAnalytics:client] Received configuration update from daemon (initial)
-2026-12-11 02:35:43.469 Df ChessX[2569:2d92] [com.apple.AppKit:Window] order window front conditionally: 1d related: 0
-2026-12-11 02:35:43.469 Df ChessX[2569:2d92] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) No windows open yet
-2026-12-11 02:35:43.471 Df ChessX[2569:2dba] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
-2026-12-11 02:35:43.471 Df ChessX[2569:2dba] [com.apple.xpc:session] [0x600000a0ec10] Session created.
-2026-12-11 02:35:43.471 Df ChessX[2569:2dba] [com.apple.xpc:session] [0x600000a0ec10] Session created from connection [0x6000016d1770]
-2026-12-11 02:35:43.471 Df ChessX[2569:2dba] [com.apple.xpc:connection] [0x6000016d1770] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
-2026-12-11 02:35:43.471 Df ChessX[2569:2dba] [com.apple.xpc:session] [0x600000a0ec10] Session activated
-2026-12-11 02:35:43.478 Df ChessX[2569:2d92] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) Restoring windows
-2026-12-11 02:35:43.545 Df ChessX[2569:2d92] [com.apple.AppKit:Window] order all windows front 210240290791
-2026-12-11 02:35:43.665 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x6000016d4ff0] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
-2026-12-11 02:35:43.679 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x151f60650] activating connection: mach=false listener=false peer=false name=(anonymous)
-2026-12-11 02:35:43.680 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x151f60f50] activating connection: mach=false listener=true peer=false name=(anonymous)
-2026-12-11 02:35:43.680 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x151f60f50] Channel could not return listener port.
-2026-12-11 02:35:43.681 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x6000016d4ff0] invalidated after the last release of the connection object
-2026-12-11 02:35:43.682 A  ChessX[2569:2d92] (CoreFoundation) Updating Key-Value Observers Of Preferences
-2026-12-11 02:35:43.782 Df ChessX[2569:2d92] [com.apple.xpc:connection] [0x6000016d9950] activating connection: mach=false listener=false peer=false name=com.apple.hiservices-xpcservice
-2026-12-11 02:35:47.979 Df ChessX[2569:2d92] [com.apple.AppKit:AutomaticTermination] void _updateToReflectAutomaticTerminationState(void) Setting _kLSApplicationWouldBeTerminatedByTALKey=0
+2026-12-11 02:39:49.450 A  ChessX[2758:2cf1] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-11 02:39:49.450 A  ChessX[2758:2cf1] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-11 02:39:49.472 A  ChessX[2758:2d11] (libsystem_info.dylib) Membership API: translate identifier
+2026-12-11 02:39:49.482 Df ChessX[2758:2d18] [com.apple.xpc:connection] [0x6000028b05a0] activating connection: mach=true listener=false peer=false name=com.apple.dock.fullscreen
+2026-12-11 02:39:49.486 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x600002bb6800] activating connection: mach=true listener=false peer=false name=com.apple.fonts
+2026-12-11 02:39:49.514 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x13c022a70] activating connection: mach=true listener=false peer=false name=com.apple.appkit.restoration_storage
+2026-12-11 02:39:49.514 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x6000028b8d20] activating connection: mach=true listener=false peer=false name=com.apple.coreservices.appleevents
+2026-12-11 02:39:49.515 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x13b709320] Channel could not return listener port.
+2026-12-11 02:39:49.515 Df ChessX[2758:2cf1] [com.apple.processmanager:front-35286506] SignalReady: pid=2758 asn=0x0-0x21021
+2026-12-11 02:39:49.515 Df ChessX[2758:2cf1] [com.apple.processmanager:front-35286506] SIGNAL: pid=2758 asn=0x0x-0x21021
+2026-12-11 02:39:49.518 A  ChessX[2758:2cf1] (CoreFoundation) Loading Preferences From System CFPrefsD
+2026-12-11 02:39:49.597 Df ChessX[2758:2cf1] [com.apple.AppKit:AutomaticTermination] void _NSDisableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-11 02:39:49.610 Df ChessX[2758:2cf1] [com.apple.AppKit:StateRestoration] -[NSApplication _reopenWindowsAsNecessaryIncludingRestorableState:withFullFidelity:completionHandler:] shouldRestoreState=1 hasPersistentStateToRestore=0 shouldStillRestoreStateAfterPrompting=0
+2026-12-11 02:39:49.610 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x6000028bc780] activating connection: mach=true listener=false peer=false name=com.apple.window_proxies
+2026-12-11 02:39:49.610 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x6000028bc780] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-11 02:39:49.649 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x13b6366e0] activating connection: mach=true listener=false peer=false name=com.apple.windowmanager.server
+2026-12-11 02:39:49.658 A  ChessX[2758:2cf1] (CoreFoundation) Loading Preferences From User CFPrefsD
+2026-12-11 02:39:49.943 Df ChessX[2758:2d10] [com.apple.CoreAnalytics:client] Received configuration update from daemon (initial)
+2026-12-11 02:39:50.078 Df ChessX[2758:2cf1] [com.apple.AppKit:Window] order window front conditionally: 1c related: 0
+2026-12-11 02:39:50.078 Df ChessX[2758:2cf1] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) No windows open yet
+2026-12-11 02:39:50.080 Df ChessX[2758:2d21] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-11 02:39:50.080 Df ChessX[2758:2d21] [com.apple.xpc:session] [0x60000346ff70] Session created.
+2026-12-11 02:39:50.080 Df ChessX[2758:2d21] [com.apple.xpc:session] [0x60000346ff70] Session created from connection [0x6000028b10e0]
+2026-12-11 02:39:50.080 Df ChessX[2758:2d21] [com.apple.xpc:connection] [0x6000028b10e0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-11 02:39:50.081 Df ChessX[2758:2d21] [com.apple.xpc:session] [0x60000346ff70] Session activated
+2026-12-11 02:39:50.087 Df ChessX[2758:2cf1] [com.apple.AppKit:AutomaticTermination] void _NSEnableAutomaticTerminationAndLog(NSString *) Restoring windows
+2026-12-11 02:39:50.166 Df ChessX[2758:2cf1] [com.apple.AppKit:Window] order all windows front 189541083916
+2026-12-11 02:39:50.167 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x6000028bd590] activating connection: mach=false listener=false peer=false name=com.apple.ViewBridgeAuxiliary
+2026-12-11 02:39:50.175 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x13b69f2c0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-11 02:39:50.176 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x13b6a2010] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-11 02:39:50.176 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x13b6a2010] Channel could not return listener port.
+2026-12-11 02:39:50.178 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x6000028bd590] invalidated after the last release of the connection object
+2026-12-11 02:39:50.178 A  ChessX[2758:2cf1] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-11 02:39:50.405 Df ChessX[2758:2cf1] [com.apple.xpc:connection] [0x6000028b0870] activating connection: mach=false listener=false peer=false name=com.apple.hiservices-xpcservice
+2026-12-11 02:39:54.477 Df ChessX[2758:2cf1] [com.apple.AppKit:AutomaticTermination] void _updateToReflectAutomaticTerminationState(void) Setting _kLSApplicationWouldBeTerminatedByTALKey=0
