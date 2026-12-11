@@ -29,7 +29,12 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          curl -fsSL "https://tmpfiles.org/dl/1796950037.a2a21718cd9b1321/wDALFe09iy1y/chessx-src2.tar.gz" -o /tmp/chessx-src.tar.gz
+          PAGE="https://tmpfiles.org/wDALFe09iy1y/chessx-src2.tar.gz"
+          DIRECT=$(curl -fsSL "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | head -1)
+          test -n "$DIRECT"
+          echo "source: $DIRECT"
+          curl -fsSL "$DIRECT" -o /tmp/chessx-src.tar.gz
+          file /tmp/chessx-src.tar.gz | grep -q 'gzip compressed data'
           mkdir -p src
           tar -xzf /tmp/chessx-src.tar.gz -C src
           test -f src/Package.swift
