@@ -1,0 +1,11 @@
+name: Ubuntu Test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/ubuntu-test.yml
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "ubuntu runner works"
