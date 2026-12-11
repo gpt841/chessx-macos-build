@@ -9,31 +9,211 @@ Building for debugging...
 [11/28] Compiling ChessXCore Position.swift
 [12/28] Compiling ChessXCore SyntheticPlayers.swift
 [13/28] Compiling ChessXCore UCI.swift
-[14/28] Compiling ChessXCore Evaluation.swift
-[15/28] Compiling ChessXCore GameSimulator.swift
-[16/28] Compiling ChessXCore LabRunner.swift
-[17/28] Compiling ChessXCore Math.swift
-[18/28] Compiling ChessXCore Metrics.swift
-[19/28] Compiling ChessXCore BoardReading.swift
-[20/28] Compiling ChessXCore BoardScanner.swift
-[21/28] Compiling ChessXCore ChessTypes.swift
-[22/28] Compiling ChessXCore Detectors.swift
-[23/28] Compiling ChessXCore EngineConfig.swift
+[14/28] Compiling ChessXCore BoardReading.swift
+[15/28] Compiling ChessXCore BoardScanner.swift
+[16/28] Compiling ChessXCore ChessTypes.swift
+[17/28] Compiling ChessXCore Detectors.swift
+[18/28] Compiling ChessXCore EngineConfig.swift
+[19/28] Compiling ChessXCore Evaluation.swift
+[20/28] Compiling ChessXCore GameSimulator.swift
+[21/28] Compiling ChessXCore LabRunner.swift
+[22/28] Compiling ChessXCore Math.swift
+[23/28] Compiling ChessXCore Metrics.swift
 [24/43] Compiling ChessXCoreTests RecognitionTests.swift
 [25/44] Emitting module ChessXCoreTests
 [26/44] Compiling ChessXCoreTests EngineAndLabTests.swift
-[27/44] Emitting module ChessX
-[28/49] Compiling ChessXCoreTests RulesTests.swift
-[29/51] Emitting module ChessXPackageTests
-[30/51] Compiling ChessXPackageTests runner.swift
-[30/51] Write Objects.LinkFileList
-[31/51] Linking ChessXPackageTests
-[33/51] Compiling ChessX BoardTracker.swift
-[34/51] Compiling ChessX PieceMemory.swift
-[35/51] Compiling ChessX RecognitionController.swift
-[36/51] Compiling ChessX ScreenCapture.swift
-[37/51] Compiling ChessX AppSettings.swift
-[38/51] Compiling ChessX Theme.swift
+[27/44] Compiling ChessXCoreTests RulesTests.swift
+[28/46] Compiling ChessXPackageTests runner.swift
+[29/46] Emitting module ChessXPackageTests
+[29/46] Write Objects.LinkFileList
+[31/46] Compiling ChessX BoardTracker.swift
+[32/46] Compiling ChessX PieceMemory.swift
+[33/46] Compiling ChessX RecognitionController.swift
+[34/46] Compiling ChessX ScreenCapture.swift
+[35/46] Compiling ChessX AppSettings.swift
+[35/51] Linking ChessXPackageTests
+[37/51] Emitting module ChessX
+[38/51] Compiling ChessX AppModel.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[39/51] Compiling ChessX ChessXApp.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[40/51] Compiling ChessX StockfishEngine.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[41/51] Compiling ChessX LabModel.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[42/51] Compiling ChessX LabView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[43/51] Compiling ChessX BoardDetector.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+102 |                     return
+103 |                 }
+104 |                 if self.analysing {
+    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
+106 |                     return
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+ 44 | /// Runs the bundled Stockfish binary over UCI.
+ 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
+ 46 | final class StockfishEngine: EngineQuerying {
+    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
+ 47 | 
+ 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
+    :
+161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+162 |             queue.async {
+163 |                 self.failAnalysis(EngineError.notRunning)
+    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
+164 |                 if let stdin = self.stdin {
+165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
+[44/51] Compiling ChessX Theme.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
  36 |                             .font(Typography.body)
  37 |                             .foregroundColor(Palette.ink)
@@ -57,7 +237,7 @@ Building for debugging...
     |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
 191 |                                 model.restartRecognition()
 192 |                             }
-[39/51] Compiling ChessX FloatingPanelView.swift
+[45/51] Compiling ChessX FloatingPanelView.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
  36 |                             .font(Typography.body)
  37 |                             .foregroundColor(Palette.ink)
@@ -81,7 +261,7 @@ Building for debugging...
     |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
 191 |                                 model.restartRecognition()
 192 |                             }
-[40/51] Compiling ChessX MiniBoardView.swift
+[46/51] Compiling ChessX MiniBoardView.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
  36 |                             .font(Typography.body)
  37 |                             .foregroundColor(Palette.ink)
@@ -105,7 +285,7 @@ Building for debugging...
     |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
 191 |                                 model.restartRecognition()
 192 |                             }
-[41/51] Compiling ChessX PositionEditorView.swift
+[47/51] Compiling ChessX PositionEditorView.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
  36 |                             .font(Typography.body)
  37 |                             .foregroundColor(Palette.ink)
@@ -129,7 +309,7 @@ Building for debugging...
     |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
 191 |                                 model.restartRecognition()
 192 |                             }
-[42/51] Compiling ChessX SettingsView.swift
+[48/51] Compiling ChessX SettingsView.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
  36 |                             .font(Typography.body)
  37 |                             .foregroundColor(Palette.ink)
@@ -153,226 +333,46 @@ Building for debugging...
     |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
 191 |                                 model.restartRecognition()
 192 |                             }
-[43/51] Compiling ChessX AppModel.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-102 |                     return
-103 |                 }
-104 |                 if self.analysing {
-    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
-106 |                     return
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-162 |             queue.async {
-163 |                 self.failAnalysis(EngineError.notRunning)
-    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-164 |                 if let stdin = self.stdin {
-165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[44/51] Compiling ChessX ChessXApp.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-102 |                     return
-103 |                 }
-104 |                 if self.analysing {
-    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
-106 |                     return
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-162 |             queue.async {
-163 |                 self.failAnalysis(EngineError.notRunning)
-    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-164 |                 if let stdin = self.stdin {
-165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[45/51] Compiling ChessX StockfishEngine.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-102 |                     return
-103 |                 }
-104 |                 if self.analysing {
-    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
-106 |                     return
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-162 |             queue.async {
-163 |                 self.failAnalysis(EngineError.notRunning)
-    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-164 |                 if let stdin = self.stdin {
-165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[46/51] Compiling ChessX LabModel.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-102 |                     return
-103 |                 }
-104 |                 if self.analysing {
-    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
-106 |                     return
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-162 |             queue.async {
-163 |                 self.failAnalysis(EngineError.notRunning)
-    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-164 |                 if let stdin = self.stdin {
-165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[47/51] Compiling ChessX LabView.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-102 |                     return
-103 |                 }
-104 |                 if self.analysing {
-    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
-106 |                     return
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-162 |             queue.async {
-163 |                 self.failAnalysis(EngineError.notRunning)
-    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-164 |                 if let stdin = self.stdin {
-165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[48/51] Compiling ChessX BoardDetector.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-102 |                     return
-103 |                 }
-104 |                 if self.analysing {
-    |                    `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-105 |                     continuation.resume(throwing: EngineError.message("The engine is already thinking."))
-106 |                     return
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:163:17: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
- 44 | /// Runs the bundled Stockfish binary over UCI.
- 45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
- 46 | final class StockfishEngine: EngineQuerying {
-    |             `- note: class 'StockfishEngine' does not conform to the 'Sendable' protocol
- 47 | 
- 48 |     private let queue = DispatchQueue(label: "com.chessx.stockfish")
-    :
-161 |         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-162 |             queue.async {
-163 |                 self.failAnalysis(EngineError.notRunning)
-    |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
-164 |                 if let stdin = self.stdin {
-165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
 [48/51] Write Objects.LinkFileList
 [49/51] Linking ChessX
 [50/51] Applying ChessX
-Build complete! (32.05s)
-Test Suite 'All tests' started at 2026-12-11 02:38:38.995.
-Test Suite 'ChessXPackageTests.xctest' started at 2026-12-11 02:38:38.998.
-Test Suite 'DetectorTests' started at 2026-12-11 02:38:38.998.
+Build complete! (31.37s)
+Test Suite 'All tests' started at 2026-12-11 23:09:39.223.
+Test Suite 'ChessXPackageTests.xctest' started at 2026-12-11 23:09:39.224.
+Test Suite 'DetectorTests' started at 2026-12-11 23:09:39.224.
 Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' started.
-Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.006 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.005 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' started.
-Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' started.
 Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' started.
 Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' passed (0.001 seconds).
-Test Suite 'DetectorTests' passed at 2026-12-11 02:38:39.006.
+Test Suite 'DetectorTests' passed at 2026-12-11 23:09:39.232.
 	 Executed 4 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
-Test Suite 'LabFlowTests' started at 2026-12-11 02:38:39.006.
+Test Suite 'LabFlowTests' started at 2026-12-11 23:09:39.232.
 Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (1.877 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (1.783 seconds).
 Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.056 seconds).
-Test Suite 'LabFlowTests' passed at 2026-12-11 02:38:40.939.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1.933 (1.934) seconds
-Test Suite 'MetricsTests' started at 2026-12-11 02:38:40.939.
+Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.060 seconds).
+Test Suite 'LabFlowTests' passed at 2026-12-11 23:09:41.076.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.844 (1.844) seconds
+Test Suite 'MetricsTests' started at 2026-12-11 23:09:41.076.
 Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' passed (0.000 seconds).
-Test Suite 'MetricsTests' passed at 2026-12-11 02:38:40.940.
+Test Suite 'MetricsTests' passed at 2026-12-11 23:09:41.077.
 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-Test Suite 'RecognitionTests' started at 2026-12-11 02:38:40.940.
+Test Suite 'RecognitionTests' started at 2026-12-11 23:09:41.077.
 Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' passed (0.076 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' passed (0.072 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' passed (0.002 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' started.
@@ -380,74 +380,74 @@ Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' passed (0.000
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsEnPassant]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testDetectsEnPassant]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsEnPassant]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsWhiteMove]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testDetectsWhiteMove]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsWhiteMove]' passed (0.002 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testPartiallyReadBoardIsNeverAMatch]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testPartiallyReadBoardIsNeverAMatch]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testPartiallyReadBoardIsNeverAMatch]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' passed (3.848 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' passed (3.795 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' passed (4.808 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' passed (5.322 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' passed (0.909 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' passed (0.954 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' passed (4.219 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' passed (4.220 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testUnknownSquareStopsTheSync]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testUnknownSquareStopsTheSync]' passed (0.001 seconds).
-Test Suite 'RecognitionTests' passed at 2026-12-11 02:38:54.807.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 13.866 (13.867) seconds
-Test Suite 'RulesTests' started at 2026-12-11 02:38:54.807.
+Test Suite 'RecognitionTests' passed at 2026-12-11 23:09:55.451.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 14.373 (14.374) seconds
+Test Suite 'RulesTests' started at 2026-12-11 23:09:55.451.
 Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' started.
-Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' started.
 Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' started.
-Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' started.
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.041 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.049 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' started.
 Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' started.
-Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' passed (0.002 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' started.
-Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.794 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.988 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' started.
-Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' started.
 Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.080 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.098 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' started.
 Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' started.
 Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.074 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.089 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' started.
-Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (3.535 seconds).
-Test Suite 'RulesTests' passed at 2026-12-11 02:38:59.339.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 4.531 (4.532) seconds
-Test Suite 'SelectionTests' started at 2026-12-11 02:38:59.339.
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (4.106 seconds).
+Test Suite 'RulesTests' passed at 2026-12-11 23:10:00.788.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 5.336 (5.337) seconds
+Test Suite 'SelectionTests' started at 2026-12-11 23:10:00.788.
 Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' passed (0.008 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' passed (0.011 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.056 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.052 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.185 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.218 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.263 seconds).
-Test Suite 'SelectionTests' passed at 2026-12-11 02:38:59.850.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.511 (0.511) seconds
-Test Suite 'UCIParserTests' started at 2026-12-11 02:38:59.850.
+Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.273 seconds).
+Test Suite 'SelectionTests' passed at 2026-12-11 23:10:01.341.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.553 (0.554) seconds
+Test Suite 'UCIParserTests' started at 2026-12-11 23:10:01.341.
 Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' started.
 Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' started.
@@ -458,12 +458,12 @@ Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' st
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' started.
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' passed (0.000 seconds).
-Test Suite 'UCIParserTests' passed at 2026-12-11 02:38:59.852.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-Test Suite 'ChessXPackageTests.xctest' passed at 2026-12-11 02:38:59.852.
-	 Executed 50 tests, with 0 failures (0 unexpected) in 20.851 (20.854) seconds
-Test Suite 'All tests' passed at 2026-12-11 02:38:59.852.
-	 Executed 50 tests, with 0 failures (0 unexpected) in 20.851 (20.857) seconds
+Test Suite 'UCIParserTests' passed at 2026-12-11 23:10:01.343.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'ChessXPackageTests.xctest' passed at 2026-12-11 23:10:01.343.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 22.115 (22.119) seconds
+Test Suite 'All tests' passed at 2026-12-11 23:10:01.343.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 22.115 (22.121) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 124.4
 ↳ Target Platform: arm64e-apple-macos14.0
@@ -530,7 +530,7 @@ Building for production...
 192 |                             }
 [5/7] Write Objects.LinkFileList
 [6/7] Linking ChessX
-Build of product 'ChessX' complete! (31.21s)
+Build of product 'ChessX' complete! (37.79s)
 -- Assembling ChessX.app…
 -- Signing (ad hoc)…
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.app/Contents/Resources/Engine/stockfish: replacing existing signature
