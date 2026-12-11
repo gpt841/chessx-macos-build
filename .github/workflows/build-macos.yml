@@ -29,7 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          curl -fsSL "https://tmpfiles.org/dl/1796949650.35a2bba5d7c20d96/wsAeFX0LjJxD/chessx-src.tar.gz" -o /tmp/chessx-src.tar.gz
+          curl -fsSL "https://tmpfiles.org/dl/1796950037.a2a21718cd9b1321/wDALFe09iy1y/chessx-src2.tar.gz" -o /tmp/chessx-src.tar.gz
           mkdir -p src
           tar -xzf /tmp/chessx-src.tar.gz -C src
           test -f src/Package.swift
