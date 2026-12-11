@@ -1,0 +1,136 @@
+name: Build ChessX DMG
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - ci-build.log
+      - ci-report.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Init logs
+        run: |
+          : > ci-build.log
+          : > ci-report.txt
+          echo "runner: $(uname -m)" | tee -a ci-report.txt
+          swift --version | tee -a ci-report.txt
+          xcodebuild -version | tee -a ci-report.txt
+
+      - name: Download source
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1796949650.35a2bba5d7c20d96/wsAeFX0LjJxD/chessx-src.tar.gz" -o /tmp/chessx-src.tar.gz
+          mkdir -p src
+          tar -xzf /tmp/chessx-src.tar.gz -C src
+          test -f src/Package.swift
+          test -f src/scripts/build_app.sh
+          test -f src/Resources/AppIcon.icns
+          test -f src/Resources/Info.plist
+
+      - name: Install Stockfish
+        run: |
+          set -euo pipefail
+          brew install stockfish
+          mkdir -p src/Resources/Engine
+          cp "$(brew --prefix stockfish)/bin/stockfish" src/Resources/Engine/stockfish
+          chmod +x src/Resources/Engine/stockfish
+          printf 'uci\nquit\n' | src/Resources/Engine/stockfish | grep '^id name' | tee -a ci-report.txt
+
+      - name: Test core
+        run: |
+          set -o pipefail
+          cd src
+          swift test 2>&1 | tee ../ci-build.log
+
+      - name: Build app
+        run: |
+          set -o pipefail
+          cd src
+          ./scripts/build_app.sh 2>&1 | tee -a ../ci-build.log
+
+      - name: Create DMG
+        run: |
+          set -o pipefail
+          cd src
+          ./scripts/make_dmg.sh 2>&1 | tee -a ../ci-build.log
+
+      - name: Verify DMG
+        run: |
+          set -euo pipefail
+          {
+            echo "== dmg file =="
+            file src/build/ChessX.dmg
+            echo "== hdiutil verify =="
+            hdiutil verify src/build/ChessX.dmg
+            echo "== mount =="
+            rm -rf /tmp/chessx-dmg
+            hdiutil attach src/build/ChessX.dmg -mountpoint /tmp/chessx-dmg -nobrowse
+            test -d /tmp/chessx-dmg/ChessX.app
+            test -x /tmp/chessx-dmg/ChessX.app/Contents/MacOS/ChessX
+            test -x /tmp/chessx-dmg/ChessX.app/Contents/Resources/Engine/stockfish
+            test -f /tmp/chessx-dmg/ChessX.app/Contents/Resources/AppIcon.icns
+            echo "== app architecture =="
+            file /tmp/chessx-dmg/ChessX.app/Contents/MacOS/ChessX
+            echo "== engine architecture =="
+            file /tmp/chessx-dmg/ChessX.app/Contents/Resources/Engine/stockfish
+            echo "== codesign =="
+            codesign --verify --deep --strict /tmp/chessx-dmg/ChessX.app
+            echo "== bundle id =="
+            /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' /tmp/chessx-dmg/ChessX.app/Contents/Info.plist
+            echo "== engine uci =="
+            printf 'uci\nquit\n' | /tmp/chessx-dmg/ChessX.app/Contents/Resources/Engine/stockfish | grep '^id name'
+            hdiutil detach /tmp/chessx-dmg
+          } 2>&1 | tee ci-report.txt
+
+      - name: Smoke launch
+        run: |
+          set -uo pipefail
+          open src/build/ChessX.app || true
+          sleep 8
+          if pgrep -x ChessX >/dev/null; then
+            echo "ChessX stayed running" | tee -a ci-report.txt
+            log show --last 1m --style compact --predicate 'process == "ChessX"' 2>&1 | tail -50 | tee -a ci-report.txt
+            pkill -x ChessX || true
+          else
+            echo "ChessX did not stay running" | tee -a ci-report.txt
+          fi
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChessX-dmg
+          path: src/build/ChessX.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs
+          path: |
+            ci-build.log
+            ci-report.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Save report
+        if: always()
+        run: |
+          git config user.name "ChessX Builder"
+          git config user.email "chessx-builder@users.noreply.github.com"
+          git add ci-build.log ci-report.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "CI report [skip ci]"
+            git push
+          fi
