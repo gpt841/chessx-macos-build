@@ -1,40 +1,38 @@
 Building for debugging...
-[0/12] Write sources
 [0/12] /Users/runner/work/chessx-macos-build/chessx-macos-build/src/.build/arm64-apple-macosx/debug/ChessXPackageTests.derived/runner.swift
 [0/12] Write sources
-[4/12] Write ChessX-entitlement.plist
-[5/12] Write sources
+[5/12] Write ChessX-entitlement.plist
 [6/12] Write swift-version--79AA4F9932D1E87A.txt
 [8/23] Emitting module ChessXCore
-[9/28] Compiling ChessXCore MoveGeneration.swift
-[10/28] Compiling ChessXCore MoveSelection.swift
-[11/28] Compiling ChessXCore Position.swift
-[12/28] Compiling ChessXCore SyntheticPlayers.swift
-[13/28] Compiling ChessXCore UCI.swift
-[14/28] Compiling ChessXCore BoardReading.swift
-[15/28] Compiling ChessXCore BoardScanner.swift
-[16/28] Compiling ChessXCore ChessTypes.swift
-[17/28] Compiling ChessXCore Detectors.swift
-[18/28] Compiling ChessXCore EngineConfig.swift
-[19/28] Compiling ChessXCore Evaluation.swift
-[20/28] Compiling ChessXCore GameSimulator.swift
-[21/28] Compiling ChessXCore LabRunner.swift
-[22/28] Compiling ChessXCore Math.swift
-[23/28] Compiling ChessXCore Metrics.swift
-[24/43] Compiling ChessXCoreTests RecognitionTests.swift
-[25/44] Emitting module ChessX
-[26/49] Emitting module ChessXCoreTests
-[27/49] Compiling ChessXCoreTests EngineAndLabTests.swift
-[28/49] Compiling ChessXCoreTests RulesTests.swift
-[29/51] Emitting module ChessXPackageTests
-[30/51] Compiling ChessXPackageTests runner.swift
-[30/51] Write Objects.LinkFileList
-[32/51] Compiling ChessX BoardTracker.swift
-[33/51] Compiling ChessX PieceMemory.swift
-[34/51] Compiling ChessX RecognitionController.swift
-[35/51] Compiling ChessX ScreenCapture.swift
-[36/51] Compiling ChessX AppSettings.swift
-[36/51] Linking ChessXPackageTests
+[9/28] Compiling ChessXCore Evaluation.swift
+[10/28] Compiling ChessXCore GameSimulator.swift
+[11/28] Compiling ChessXCore LabRunner.swift
+[12/28] Compiling ChessXCore Math.swift
+[13/28] Compiling ChessXCore Metrics.swift
+[14/28] Compiling ChessXCore MoveGeneration.swift
+[15/28] Compiling ChessXCore MoveSelection.swift
+[16/28] Compiling ChessXCore Position.swift
+[17/28] Compiling ChessXCore SyntheticPlayers.swift
+[18/28] Compiling ChessXCore UCI.swift
+[19/28] Compiling ChessXCore BoardReading.swift
+[20/28] Compiling ChessXCore BoardScanner.swift
+[21/28] Compiling ChessXCore ChessTypes.swift
+[22/28] Compiling ChessXCore Detectors.swift
+[23/28] Compiling ChessXCore EngineConfig.swift
+[24/43] Emitting module ChessXCoreTests
+[25/43] Compiling ChessXCoreTests RecognitionTests.swift
+[26/43] Compiling ChessXCoreTests EngineAndLabTests.swift
+[27/44] Compiling ChessXCoreTests RulesTests.swift
+[28/46] Compiling ChessXPackageTests runner.swift
+[29/46] Compiling ChessX BoardTracker.swift
+[30/46] Compiling ChessX PieceMemory.swift
+[31/46] Compiling ChessX RecognitionController.swift
+[32/46] Compiling ChessX ScreenCapture.swift
+[33/46] Compiling ChessX AppSettings.swift
+[34/51] Emitting module ChessXPackageTests
+[34/51] Write Objects.LinkFileList
+[35/51] Linking ChessXPackageTests
+[37/51] Emitting module ChessX
 [38/51] Compiling ChessX AppModel.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
@@ -65,22 +63,6 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:222:44: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-220 |                                           shiftX: shift.0,
-221 |                                           shiftY: shift.1) else { continue }
-222 |                 guard let preview = render(crop, size: alignmentResolution) else { continue }
-    |                                            `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-223 | 
-224 |                 for flipped in [false, true] {
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:238:55: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-236 |         }
-237 | 
-238 |         guard let crop = bestCrop, let final = render(crop, size: resolution) else { return nil }
-    |                                                       `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-239 |         let width = CGFloat(image.width)
-240 |         let height = CGFloat(image.height)
 [39/51] Compiling ChessX ChessXApp.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
@@ -111,22 +93,6 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:222:44: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-220 |                                           shiftX: shift.0,
-221 |                                           shiftY: shift.1) else { continue }
-222 |                 guard let preview = render(crop, size: alignmentResolution) else { continue }
-    |                                            `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-223 | 
-224 |                 for flipped in [false, true] {
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:238:55: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-236 |         }
-237 | 
-238 |         guard let crop = bestCrop, let final = render(crop, size: resolution) else { return nil }
-    |                                                       `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-239 |         let width = CGFloat(image.width)
-240 |         let height = CGFloat(image.height)
 [40/51] Compiling ChessX StockfishEngine.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
@@ -157,22 +123,6 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:222:44: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-220 |                                           shiftX: shift.0,
-221 |                                           shiftY: shift.1) else { continue }
-222 |                 guard let preview = render(crop, size: alignmentResolution) else { continue }
-    |                                            `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-223 | 
-224 |                 for flipped in [false, true] {
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:238:55: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-236 |         }
-237 | 
-238 |         guard let crop = bestCrop, let final = render(crop, size: resolution) else { return nil }
-    |                                                       `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-239 |         let width = CGFloat(image.width)
-240 |         let height = CGFloat(image.height)
 [41/51] Compiling ChessX LabModel.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
@@ -203,22 +153,6 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:222:44: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-220 |                                           shiftX: shift.0,
-221 |                                           shiftY: shift.1) else { continue }
-222 |                 guard let preview = render(crop, size: alignmentResolution) else { continue }
-    |                                            `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-223 | 
-224 |                 for flipped in [false, true] {
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:238:55: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-236 |         }
-237 | 
-238 |         guard let crop = bestCrop, let final = render(crop, size: resolution) else { return nil }
-    |                                                       `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-239 |         let width = CGFloat(image.width)
-240 |         let height = CGFloat(image.height)
 [42/51] Compiling ChessX LabView.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
@@ -249,22 +183,6 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:222:44: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-220 |                                           shiftX: shift.0,
-221 |                                           shiftY: shift.1) else { continue }
-222 |                 guard let preview = render(crop, size: alignmentResolution) else { continue }
-    |                                            `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-223 | 
-224 |                 for flipped in [false, true] {
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:238:55: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-236 |         }
-237 | 
-238 |         guard let crop = bestCrop, let final = render(crop, size: resolution) else { return nil }
-    |                                                       `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-239 |         let width = CGFloat(image.width)
-240 |         let height = CGFloat(image.height)
 [43/51] Compiling ChessX BoardDetector.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
@@ -295,22 +213,6 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:222:44: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-220 |                                           shiftX: shift.0,
-221 |                                           shiftY: shift.1) else { continue }
-222 |                 guard let preview = render(crop, size: alignmentResolution) else { continue }
-    |                                            `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-223 | 
-224 |                 for flipped in [false, true] {
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Recognition/BoardDetector.swift:238:55: error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-236 |         }
-237 | 
-238 |         guard let crop = bestCrop, let final = render(crop, size: resolution) else { return nil }
-    |                                                       `- error: cannot convert value of type 'CGRect' to expected argument type 'CGImage'
-239 |         let width = CGFloat(image.width)
-240 |         let height = CGFloat(image.height)
 [44/51] Compiling ChessX Theme.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
  36 |                             .font(Typography.body)
@@ -431,4 +333,145 @@ Building for debugging...
     |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
 191 |                                 model.restartRecognition()
 192 |                             }
-error: fatalError
+[48/51] Write Objects.LinkFileList
+[49/51] Linking ChessX
+[50/51] Applying ChessX
+Build complete! (19.99s)
+Test Suite 'All tests' started at 2026-12-11 02:20:27.097.
+Test Suite 'ChessXPackageTests.xctest' started at 2026-12-11 02:20:27.099.
+Test Suite 'DetectorTests' started at 2026-12-11 02:20:27.099.
+Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.005 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' started.
+Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' passed (0.000 seconds).
+Test Suite 'DetectorTests' passed at 2026-12-11 02:20:27.105.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'LabFlowTests' started at 2026-12-11 02:20:27.105.
+Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' started.
+Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (1.256 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' started.
+Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' started.
+Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.045 seconds).
+Test Suite 'LabFlowTests' passed at 2026-12-11 02:20:28.406.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.301 (1.301) seconds
+Test Suite 'MetricsTests' started at 2026-12-11 02:20:28.406.
+Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' started.
+Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' started.
+Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' started.
+Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' passed (0.000 seconds).
+Test Suite 'MetricsTests' passed at 2026-12-11 02:20:28.406.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'RecognitionTests' started at 2026-12-11 02:20:28.406.
+Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' started.
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Tests/ChessXCoreTests/RecognitionTests.swift:94: error: -[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies] : failed - Expected a four-ply catch-up, got uncertain("More than one move fits the board. ChessX will not guess.")
+Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' failed (0.213 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsEnPassant]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsEnPassant]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsWhiteMove]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsWhiteMove]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testPartiallyReadBoardIsNeverAMatch]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testPartiallyReadBoardIsNeverAMatch]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' started.
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Tests/ChessXCoreTests/RecognitionTests.swift:138: error: -[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition] : XCTAssertEqualWithAccuracy failed: ("310.5") is not equal to ("220.0") +/- ("26.0")
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Tests/ChessXCoreTests/RecognitionTests.swift:139: error: -[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition] : XCTAssertEqualWithAccuracy failed: ("130.5") is not equal to ("200.0") +/- ("26.0")
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Tests/ChessXCoreTests/RecognitionTests.swift:140: error: -[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition] : XCTAssertEqualWithAccuracy failed: ("147.0") is not equal to ("320.0") +/- ("26.0")
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' failed (1.515 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' started.
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Tests/ChessXCoreTests/RecognitionTests.swift:153: error: -[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards] : XCTAssertTrue failed - First board missing: [ChessXCore.BoardRegion(x: 564, y: 300, size: 206, contrast: 80.0, score: 16.0), ChessXCore.BoardRegion(x: 637, y: 299, size: 214, contrast: 50.0, score: 1.6055159059819697), ChessXCore.BoardRegion(x: 559, y: 377, size: 214, contrast: 50.0, score: 1.6055159059819697), ChessXCore.BoardRegion(x: 120, y: 93, size: 138, contrast: 3.75, score: 0.08546493153345892)]
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' failed (1.711 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' passed (0.762 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' started.
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Tests/ChessXCoreTests/RecognitionTests.swift:166: error: -[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard] : XCTAssertEqualWithAccuracy failed: ("231.0") is not equal to ("320.0") +/- ("30.0")
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Tests/ChessXCoreTests/RecognitionTests.swift:167: error: -[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard] : XCTAssertEqualWithAccuracy failed: ("351.0") is not equal to ("290.0") +/- ("30.0")
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' failed (1.503 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testUnknownSquareStopsTheSync]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testUnknownSquareStopsTheSync]' passed (0.000 seconds).
+Test Suite 'RecognitionTests' failed at 2026-12-11 02:20:34.114.
+	 Executed 15 tests, with 7 failures (0 unexpected) in 5.708 (5.708) seconds
+Test Suite 'RulesTests' started at 2026-12-11 02:20:34.114.
+Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' started.
+Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' started.
+Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' started.
+Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' started.
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.032 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' started.
+Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' started.
+Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' started.
+Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.587 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' started.
+Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' started.
+Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.067 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' started.
+Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' started.
+Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' started.
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.069 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' started.
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (2.848 seconds).
+Test Suite 'RulesTests' passed at 2026-12-11 02:20:37.723.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 3.608 (3.609) seconds
+Test Suite 'SelectionTests' started at 2026-12-11 02:20:37.723.
+Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' passed (0.007 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.036 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.124 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' started.
+Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.212 seconds).
+Test Suite 'SelectionTests' passed at 2026-12-11 02:20:38.103.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.379 (0.379) seconds
+Test Suite 'UCIParserTests' started at 2026-12-11 02:20:38.103.
+Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesCentipawnScoreWithBounds]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesCentipawnScoreWithBounds]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' started.
+Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' passed (0.000 seconds).
+Test Suite 'UCIParserTests' passed at 2026-12-11 02:20:38.104.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'ChessXPackageTests.xctest' failed at 2026-12-11 02:20:38.104.
+	 Executed 50 tests, with 7 failures (0 unexpected) in 11.003 (11.006) seconds
+Test Suite 'All tests' failed at 2026-12-11 02:20:38.105.
+	 Executed 50 tests, with 7 failures (0 unexpected) in 11.003 (11.007) seconds
+◇ Test run started.
+↳ Testing Library Version: 124.4
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests passed after 0.001 seconds.
