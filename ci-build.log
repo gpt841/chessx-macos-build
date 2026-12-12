@@ -1,34 +1,186 @@
 Building for debugging...
 [0/12] /Users/runner/work/chessx-macos-build/chessx-macos-build/src/.build/arm64-apple-macosx/debug/ChessXPackageTests.derived/runner.swift
-[1/12] Write sources
-[2/12] Write ChessX-entitlement.plist
+[0/12] Write sources
+[0/12] Write ChessX-entitlement.plist
+[5/12] Write sources
 [6/12] Write swift-version--79AA4F9932D1E87A.txt
-[8/23] Compiling ChessXCore Evaluation.swift
-[9/23] Compiling ChessXCore GameSimulator.swift
-[10/23] Compiling ChessXCore LabRunner.swift
-[11/23] Compiling ChessXCore Math.swift
-[12/23] Compiling ChessXCore Metrics.swift
-[13/23] Emitting module ChessXCore
-[14/23] Compiling ChessXCore BoardReading.swift
-[15/23] Compiling ChessXCore BoardScanner.swift
-[16/23] Compiling ChessXCore ChessTypes.swift
-[17/23] Compiling ChessXCore Detectors.swift
-[18/23] Compiling ChessXCore EngineConfig.swift
-[19/28] Compiling ChessXCore MoveGeneration.swift
-[20/28] Compiling ChessXCore MoveSelection.swift
-[21/28] Compiling ChessXCore Position.swift
-[22/28] Compiling ChessXCore SyntheticPlayers.swift
-[23/28] Compiling ChessXCore UCI.swift
-[24/44] Compiling ChessXCoreTests RecognitionTests.swift
-[25/45] Emitting module ChessXCoreTests
-[26/45] Compiling ChessXCoreTests EngineAndLabTests.swift
-[27/45] Compiling ChessXCoreTests RulesTests.swift
-[28/47] Compiling ChessXPackageTests runner.swift
-[29/47] Emitting module ChessXPackageTests
-[29/47] Write Objects.LinkFileList
-[30/47] Linking ChessXPackageTests
-[32/47] Emitting module ChessX
-[33/47] Compiling ChessX AppModel.swift
+[8/24] Emitting module ChessXCore
+[9/29] Compiling ChessXCore MoveSelection.swift
+[10/29] Compiling ChessXCore Position.swift
+[11/29] Compiling ChessXCore ScreenBitmap.swift
+[12/29] Compiling ChessXCore SyntheticPlayers.swift
+[13/29] Compiling ChessXCore UCI.swift
+[14/29] Compiling ChessXCore BoardReading.swift
+[15/29] Compiling ChessXCore BoardScanner.swift
+[16/29] Compiling ChessXCore ChessTypes.swift
+[17/29] Compiling ChessXCore Detectors.swift
+[18/29] Compiling ChessXCore EngineConfig.swift
+[19/29] Compiling ChessXCore Evaluation.swift
+[20/29] Compiling ChessXCore GameSimulator.swift
+[21/29] Compiling ChessXCore LabRunner.swift
+[22/29] Compiling ChessXCore Math.swift
+[23/29] Compiling ChessXCore Metrics.swift
+[24/29] Compiling ChessXCore MoveGeneration.swift
+[25/45] Emitting module ChessX
+[26/51] Compiling ChessXCoreTests RecognitionTests.swift
+[27/52] Emitting module ChessXCoreTests
+[28/52] Compiling ChessXCoreTests EngineAndLabTests.swift
+[29/52] Compiling ChessXCoreTests RulesTests.swift
+[30/54] Compiling ChessXPackageTests runner.swift
+[31/54] Emitting module ChessXPackageTests
+[31/54] Write Objects.LinkFileList
+[32/54] Linking ChessXPackageTests
+[34/54] Compiling ChessX AppSettings.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+180 |                             }
+181 |                             .frame(width: 150)
+182 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+183 |                                 model.restartRecognition()
+184 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+198 |                             .font(Typography.body)
+199 |                             .foregroundColor(Palette.ink)
+200 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+201 |                                 model.restartRecognition()
+202 |                             }
+[35/54] Compiling ChessX Theme.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+180 |                             }
+181 |                             .frame(width: 150)
+182 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+183 |                                 model.restartRecognition()
+184 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+198 |                             .font(Typography.body)
+199 |                             .foregroundColor(Palette.ink)
+200 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+201 |                                 model.restartRecognition()
+202 |                             }
+[36/54] Compiling ChessX FloatingPanelView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+180 |                             }
+181 |                             .frame(width: 150)
+182 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+183 |                                 model.restartRecognition()
+184 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+198 |                             .font(Typography.body)
+199 |                             .foregroundColor(Palette.ink)
+200 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+201 |                                 model.restartRecognition()
+202 |                             }
+[37/54] Compiling ChessX MiniBoardView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+180 |                             }
+181 |                             .frame(width: 150)
+182 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+183 |                                 model.restartRecognition()
+184 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+198 |                             .font(Typography.body)
+199 |                             .foregroundColor(Palette.ink)
+200 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+201 |                                 model.restartRecognition()
+202 |                             }
+[38/54] Compiling ChessX PositionEditorView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+180 |                             }
+181 |                             .frame(width: 150)
+182 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+183 |                                 model.restartRecognition()
+184 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+198 |                             .font(Typography.body)
+199 |                             .foregroundColor(Palette.ink)
+200 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+201 |                                 model.restartRecognition()
+202 |                             }
+[39/54] Compiling ChessX SettingsView.swift
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 36 |                             .font(Typography.body)
+ 37 |                             .foregroundColor(Palette.ink)
+ 38 |                             .onChange(of: settings.alwaysOnTop) { value in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+ 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
+ 40 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+180 |                             }
+181 |                             .frame(width: 150)
+182 |                             .onChange(of: settings.scanIntervalMs) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+183 |                                 model.restartRecognition()
+184 |                             }
+
+/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+198 |                             .font(Typography.body)
+199 |                             .foregroundColor(Palette.ink)
+200 |                             .onChange(of: settings.boardFlipped) { _ in
+    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
+201 |                                 model.restartRecognition()
+202 |                             }
+[40/54] Compiling ChessX LabView.swift
+[41/54] Compiling ChessX BoardDetector.swift
+[42/54] Compiling ChessX BoardTracker.swift
+[43/54] Compiling ChessX PieceMemory.swift
+[44/54] Compiling ChessX RecognitionController.swift
+[45/54] Compiling ChessX ScreenCapture.swift
+[46/54] Compiling ChessX AppModel.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
  45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
@@ -58,7 +210,7 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[34/47] Compiling ChessX PermissionRepair.swift
+[47/54] Compiling ChessX PermissionRepair.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
  45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
@@ -88,7 +240,7 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[35/47] Compiling ChessX PermissionWatcher.swift
+[48/54] Compiling ChessX PermissionWatcher.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
  45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
@@ -118,7 +270,7 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[36/47] Compiling ChessX ChessXApp.swift
+[49/54] Compiling ChessX ChessXApp.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
  45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
@@ -148,7 +300,7 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[37/47] Compiling ChessX StockfishEngine.swift
+[50/54] Compiling ChessX StockfishEngine.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
  45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
@@ -178,7 +330,7 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[38/47] Compiling ChessX LabModel.swift
+[51/54] Compiling ChessX LabModel.swift
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Engine/StockfishEngine.swift:104:20: warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
  44 | /// Runs the bundled Stockfish binary over UCI.
  45 | /// All mutable state lives on one serial queue. One analysis runs at a time.
@@ -208,200 +360,50 @@ Building for debugging...
     |                 `- warning: capture of 'self' with non-sendable type 'StockfishEngine' in a '@Sendable' closure
 164 |                 if let stdin = self.stdin {
 165 |                     try? stdin.write(contentsOf: Data("quit\n".utf8))
-[39/47] Compiling ChessX LabView.swift
-[40/47] Compiling ChessX BoardDetector.swift
-[41/47] Compiling ChessX BoardTracker.swift
-[42/47] Compiling ChessX PieceMemory.swift
-[43/47] Compiling ChessX RecognitionController.swift
-[44/47] Compiling ChessX ScreenCapture.swift
-[45/53] Compiling ChessX AppSettings.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 36 |                             .font(Typography.body)
- 37 |                             .foregroundColor(Palette.ink)
- 38 |                             .onChange(of: settings.alwaysOnTop) { value in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
- 40 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-180 |                             }
-181 |                             .frame(width: 150)
-182 |                             .onChange(of: settings.scanIntervalMs) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-183 |                                 model.restartRecognition()
-184 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-198 |                             .font(Typography.body)
-199 |                             .foregroundColor(Palette.ink)
-200 |                             .onChange(of: settings.boardFlipped) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-201 |                                 model.restartRecognition()
-202 |                             }
-[46/53] Compiling ChessX Theme.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 36 |                             .font(Typography.body)
- 37 |                             .foregroundColor(Palette.ink)
- 38 |                             .onChange(of: settings.alwaysOnTop) { value in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
- 40 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-180 |                             }
-181 |                             .frame(width: 150)
-182 |                             .onChange(of: settings.scanIntervalMs) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-183 |                                 model.restartRecognition()
-184 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-198 |                             .font(Typography.body)
-199 |                             .foregroundColor(Palette.ink)
-200 |                             .onChange(of: settings.boardFlipped) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-201 |                                 model.restartRecognition()
-202 |                             }
-[47/53] Compiling ChessX FloatingPanelView.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 36 |                             .font(Typography.body)
- 37 |                             .foregroundColor(Palette.ink)
- 38 |                             .onChange(of: settings.alwaysOnTop) { value in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
- 40 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-180 |                             }
-181 |                             .frame(width: 150)
-182 |                             .onChange(of: settings.scanIntervalMs) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-183 |                                 model.restartRecognition()
-184 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-198 |                             .font(Typography.body)
-199 |                             .foregroundColor(Palette.ink)
-200 |                             .onChange(of: settings.boardFlipped) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-201 |                                 model.restartRecognition()
-202 |                             }
-[48/53] Compiling ChessX MiniBoardView.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 36 |                             .font(Typography.body)
- 37 |                             .foregroundColor(Palette.ink)
- 38 |                             .onChange(of: settings.alwaysOnTop) { value in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
- 40 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-180 |                             }
-181 |                             .frame(width: 150)
-182 |                             .onChange(of: settings.scanIntervalMs) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-183 |                                 model.restartRecognition()
-184 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-198 |                             .font(Typography.body)
-199 |                             .foregroundColor(Palette.ink)
-200 |                             .onChange(of: settings.boardFlipped) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-201 |                                 model.restartRecognition()
-202 |                             }
-[49/53] Compiling ChessX PositionEditorView.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 36 |                             .font(Typography.body)
- 37 |                             .foregroundColor(Palette.ink)
- 38 |                             .onChange(of: settings.alwaysOnTop) { value in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
- 40 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-180 |                             }
-181 |                             .frame(width: 150)
-182 |                             .onChange(of: settings.scanIntervalMs) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-183 |                                 model.restartRecognition()
-184 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-198 |                             .font(Typography.body)
-199 |                             .foregroundColor(Palette.ink)
-200 |                             .onChange(of: settings.boardFlipped) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-201 |                                 model.restartRecognition()
-202 |                             }
-[50/53] Compiling ChessX SettingsView.swift
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:38:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 36 |                             .font(Typography.body)
- 37 |                             .foregroundColor(Palette.ink)
- 38 |                             .onChange(of: settings.alwaysOnTop) { value in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
- 39 |                                 MainWindowController.shared.applyAlwaysOnTop(value)
- 40 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:182:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-180 |                             }
-181 |                             .frame(width: 150)
-182 |                             .onChange(of: settings.scanIntervalMs) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-183 |                                 model.restartRecognition()
-184 |                             }
-
-/Users/runner/work/chessx-macos-build/chessx-macos-build/src/Sources/ChessX/Views/SettingsView.swift:200:30: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-198 |                             .font(Typography.body)
-199 |                             .foregroundColor(Palette.ink)
-200 |                             .onChange(of: settings.boardFlipped) { _ in
-    |                              `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead.
-201 |                                 model.restartRecognition()
-202 |                             }
-[50/53] Write Objects.LinkFileList
-[51/53] Linking ChessX
-[52/53] Applying ChessX
-Build complete! (36.40s)
-Test Suite 'All tests' started at 2026-12-12 02:50:12.102.
-Test Suite 'ChessXPackageTests.xctest' started at 2026-12-12 02:50:12.105.
-Test Suite 'DetectorTests' started at 2026-12-12 02:50:12.105.
+[51/54] Write Objects.LinkFileList
+[52/54] Linking ChessX
+[53/54] Applying ChessX
+Build complete! (33.27s)
+Test Suite 'All tests' started at 2026-12-12 03:46:51.854.
+Test Suite 'ChessXPackageTests.xctest' started at 2026-12-12 03:46:51.855.
+Test Suite 'DetectorTests' started at 2026-12-12 03:46:51.856.
 Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' started.
-Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.004 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.005 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' started.
-Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' started.
 Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' started.
 Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' passed (0.000 seconds).
-Test Suite 'DetectorTests' passed at 2026-12-12 02:50:12.110.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
-Test Suite 'LabFlowTests' started at 2026-12-12 02:50:12.110.
+Test Suite 'DetectorTests' passed at 2026-12-12 03:46:51.861.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'LabFlowTests' started at 2026-12-12 03:46:51.861.
 Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (1.859 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (2.484 seconds).
 Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.073 seconds).
-Test Suite 'LabFlowTests' passed at 2026-12-12 02:50:14.042.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1.932 (1.932) seconds
-Test Suite 'MetricsTests' started at 2026-12-12 02:50:14.042.
+Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.076 seconds).
+Test Suite 'LabFlowTests' passed at 2026-12-12 03:46:54.424.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 2.561 (2.562) seconds
+Test Suite 'MetricsTests' started at 2026-12-12 03:46:54.424.
 Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' passed (0.000 seconds).
-Test Suite 'MetricsTests' passed at 2026-12-12 02:50:14.042.
+Test Suite 'MetricsTests' passed at 2026-12-12 03:46:54.424.
 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-Test Suite 'RecognitionTests' started at 2026-12-12 02:50:14.042.
+Test Suite 'RecognitionTests' started at 2026-12-12 03:46:54.424.
 Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' passed (0.071 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' passed (0.105 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' passed (0.002 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsEnPassant]' started.
@@ -411,68 +413,74 @@ Test Case '-[ChessXCoreTests.RecognitionTests testDetectsWhiteMove]' passed (0.0
 Test Case '-[ChessXCoreTests.RecognitionTests testPartiallyReadBoardIsNeverAMatch]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testPartiallyReadBoardIsNeverAMatch]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]' passed (0.002 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' passed (0.001 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testRenderedCropStartsWithTheTopRow]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testRenderedCropStartsWithTheTopRow]' passed (0.013 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsABoardDrawnByCoreGraphics]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsABoardDrawnByCoreGraphics]' passed (4.766 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' passed (4.653 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' passed (5.052 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' passed (4.960 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' passed (5.359 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' passed (1.185 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' passed (1.302 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' passed (4.556 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' passed (4.404 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScreenBufferStartsWithTheTopRow]' started.
+Test Case '-[ChessXCoreTests.RecognitionTests testScreenBufferStartsWithTheTopRow]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testUnknownSquareStopsTheSync]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testUnknownSquareStopsTheSync]' passed (0.001 seconds).
-Test Suite 'RecognitionTests' passed at 2026-12-12 02:50:29.476.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 15.433 (15.434) seconds
-Test Suite 'RulesTests' started at 2026-12-12 02:50:29.477.
+Test Suite 'RecognitionTests' passed at 2026-12-12 03:47:15.435.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 21.009 (21.011) seconds
+Test Suite 'RulesTests' started at 2026-12-12 03:47:15.435.
 Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' started.
 Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' started.
-Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' started.
-Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' started.
-Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' passed (0.002 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.071 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.040 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' started.
 Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' started.
-Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' passed (0.002 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' started.
 Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.888 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.805 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' started.
 Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' started.
 Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.079 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.104 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' started.
-Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' passed (0.003 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' started.
-Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' passed (0.003 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.088 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.073 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' started.
-Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (3.907 seconds).
-Test Suite 'RulesTests' passed at 2026-12-12 02:50:34.522.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 5.044 (5.045) seconds
-Test Suite 'SelectionTests' started at 2026-12-12 02:50:34.522.
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (3.516 seconds).
+Test Suite 'RulesTests' passed at 2026-12-12 03:47:19.982.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 4.546 (4.547) seconds
+Test Suite 'SelectionTests' started at 2026-12-12 03:47:19.982.
 Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' started.
 Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' passed (0.009 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.062 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.061 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.166 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.210 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.275 seconds).
-Test Suite 'SelectionTests' passed at 2026-12-12 02:50:35.033.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.511 (0.511) seconds
-Test Suite 'UCIParserTests' started at 2026-12-12 02:50:35.033.
+Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.257 seconds).
+Test Suite 'SelectionTests' passed at 2026-12-12 03:47:20.518.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.536 (0.536) seconds
+Test Suite 'UCIParserTests' started at 2026-12-12 03:47:20.518.
 Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' started.
 Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' passed (0.002 seconds).
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' started.
@@ -483,12 +491,12 @@ Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' st
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' started.
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' passed (0.000 seconds).
-Test Suite 'UCIParserTests' passed at 2026-12-12 02:50:35.036.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-Test Suite 'ChessXPackageTests.xctest' passed at 2026-12-12 02:50:35.036.
-	 Executed 50 tests, with 0 failures (0 unexpected) in 22.927 (22.932) seconds
-Test Suite 'All tests' passed at 2026-12-12 02:50:35.036.
-	 Executed 50 tests, with 0 failures (0 unexpected) in 22.927 (22.934) seconds
+Test Suite 'UCIParserTests' passed at 2026-12-12 03:47:20.522.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'ChessXPackageTests.xctest' passed at 2026-12-12 03:47:20.522.
+	 Executed 53 tests, with 0 failures (0 unexpected) in 28.662 (28.667) seconds
+Test Suite 'All tests' passed at 2026-12-12 03:47:20.522.
+	 Executed 53 tests, with 0 failures (0 unexpected) in 28.662 (28.668) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 124.4
 ↳ Target Platform: arm64e-apple-macos14.0
@@ -555,7 +563,7 @@ Building for production...
 202 |                             }
 [5/7] Write Objects.LinkFileList
 [6/7] Linking ChessX
-Build of product 'ChessX' complete! (41.99s)
+Build of product 'ChessX' complete! (35.81s)
 -- Assembling ChessX.app…
 -- Signing (ad hoc)…
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.app/Contents/Resources/Engine/stockfish: replacing existing signature
