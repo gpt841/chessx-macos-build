@@ -29,7 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          curl -fsSL "https://chessx-download-rwqigr.freebuff.site/chessx-src9.tar.gz" -o /tmp/chessx-src.tar.gz
+          curl -fsSL "https://chessx.freebuff.site/chessx-src10.tar.gz" -o /tmp/chessx-src.tar.gz
           file /tmp/chessx-src.tar.gz | grep -q 'gzip compressed data'
           mkdir -p src
           tar -xzf /tmp/chessx-src.tar.gz -C src
@@ -38,6 +38,8 @@ jobs:
           test -f src/Resources/AppIcon.icns
           test -f src/Resources/Info.plist
           test -f src/Sources/ChessXCore/BoardScanner.swift
+          test -f src/Sources/ChessX/App/PermissionRepair.swift
+          test -f src/Sources/ChessX/App/PermissionWatcher.swift
           test -f src/Tests/ChessXCoreTests/RecognitionTests.swift
 
       - name: Install Stockfish
@@ -123,7 +125,7 @@ jobs:
           else
             gh release create "$TAG" src/build/ChessX.dmg \
               --title "ChessX $VERSION" \
-              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later." \
+              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later. This build fixes the repeated Screen Recording prompt: ChessX moves itself out of the disk image, restarts after you allow the permission, and can clear an old permission entry from Settings → Recognition → Fix permission. macOS may still ask once after an update or about once a month." \
               --latest
           fi
 
