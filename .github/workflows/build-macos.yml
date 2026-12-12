@@ -29,7 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          curl -fsSL "https://chessx.freebuff.site/chessx-src14.tar.gz" -o /tmp/chessx-src.tar.gz
+          curl -fsSL "https://chessx.freebuff.site/chessx-src15.tar.gz" -o /tmp/chessx-src.tar.gz
           file /tmp/chessx-src.tar.gz | grep -q 'gzip compressed data'
           mkdir -p src
           tar -xzf /tmp/chessx-src.tar.gz -C src
@@ -126,7 +126,7 @@ jobs:
           else
             gh release create "$TAG" src/build/ChessX.dmg \
               --title "ChessX $VERSION" \
-              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later. This build adds Check screen: it shows the exact picture ChessX gets from your Mac, marks every board it finds, and tells you if the picture is blank or if the board is missing. Press Start, then Check screen if no board appears." \
+              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later. This build keeps your Screen Recording grant when ChessX updates, brings the panel back when you click the Dock icon after closing it, and makes Check screen look at every display. Press Start, then Check screen if no board appears." \
               --latest
           fi
 
