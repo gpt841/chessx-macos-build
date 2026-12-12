@@ -20,9 +20,9 @@ Building for debugging...
 [22/29] Compiling ChessXCore ScreenBitmap.swift
 [23/29] Compiling ChessXCore SyntheticPlayers.swift
 [24/29] Compiling ChessXCore UCI.swift
-[25/45] Compiling ChessXCoreTests EngineAndLabTests.swift
-[26/45] Emitting module ChessXCoreTests
-[27/45] Compiling ChessXCoreTests RecognitionTests.swift
+[25/45] Compiling ChessXCoreTests RecognitionTests.swift
+[26/46] Emitting module ChessXCoreTests
+[27/46] Compiling ChessXCoreTests EngineAndLabTests.swift
 [28/46] Compiling ChessXCoreTests RulesTests.swift
 [29/48] Compiling ChessXPackageTests runner.swift
 [30/48] Emitting module ChessXPackageTests
@@ -362,49 +362,49 @@ Building for debugging...
 [51/54] Write Objects.LinkFileList
 [52/54] Linking ChessX
 [53/54] Applying ChessX
-Build complete! (37.02s)
-Test Suite 'All tests' started at 2026-12-12 04:13:07.199.
-Test Suite 'ChessXPackageTests.xctest' started at 2026-12-12 04:13:07.201.
-Test Suite 'DetectorTests' started at 2026-12-12 04:13:07.201.
+Build complete! (35.48s)
+Test Suite 'All tests' started at 2026-12-12 04:23:03.116.
+Test Suite 'ChessXPackageTests.xctest' started at 2026-12-12 04:23:03.118.
+Test Suite 'DetectorTests' started at 2026-12-12 04:23:03.118.
 Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' started.
-Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.007 seconds).
+Test Case '-[ChessXCoreTests.DetectorTests testAssistedProfileIsReviewedButNotBannedOnOneGame]' passed (0.003 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' started.
 Test Case '-[ChessXCoreTests.DetectorTests testFairnessAggregate]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' started.
 Test Case '-[ChessXCoreTests.DetectorTests testLegitimateHumanProfileStaysClear]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' started.
-Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' passed (0.001 seconds).
-Test Suite 'DetectorTests' passed at 2026-12-12 04:13:07.210.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
-Test Suite 'LabFlowTests' started at 2026-12-12 04:13:07.210.
+Test Case '-[ChessXCoreTests.DetectorTests testRepeatedStrongSignalsReachAutoBan]' passed (0.000 seconds).
+Test Suite 'DetectorTests' passed at 2026-12-12 04:23:03.122.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'LabFlowTests' started at 2026-12-12 04:23:03.122.
 Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (1.781 seconds).
+Test Case '-[ChessXCoreTests.LabFlowTests testLabRunProducesResultsAndAggregate]' passed (1.522 seconds).
 Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' started.
 Test Case '-[ChessXCoreTests.LabFlowTests testPlanCoversEveryScenario]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' started.
-Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.051 seconds).
-Test Suite 'LabFlowTests' passed at 2026-12-12 04:13:09.042.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 1.832 (1.832) seconds
-Test Suite 'MetricsTests' started at 2026-12-12 04:13:09.042.
+Test Case '-[ChessXCoreTests.LabFlowTests testSimulatorProducesTraceableGame]' passed (0.055 seconds).
+Test Suite 'LabFlowTests' passed at 2026-12-12 04:23:04.699.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.577 (1.577) seconds
+Test Suite 'MetricsTests' started at 2026-12-12 04:23:04.699.
 Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testAccuracyFallsAsLossesRise]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testIPRMatchesRatingAssumption]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' started.
 Test Case '-[ChessXCoreTests.MetricsTests testSummaryCountsCategories]' passed (0.000 seconds).
-Test Suite 'MetricsTests' passed at 2026-12-12 04:13:09.042.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
-Test Suite 'RecognitionTests' started at 2026-12-12 04:13:09.042.
+Test Suite 'MetricsTests' passed at 2026-12-12 04:23:04.700.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'RecognitionTests' started at 2026-12-12 04:23:04.700.
 Test Case '-[ChessXCoreTests.RecognitionTests testAFewUnknownSquaresStillSyncTheBoard]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testAFewUnknownSquaresStillSyncTheBoard]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testBoardThatDoesNotFitAnyMoveIsUncertain]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' passed (0.057 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testCatchUpAfterFourPlies]' passed (0.064 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' passed (0.002 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsBlackReply]' passed (0.004 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' passed (0.000 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCapture]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsCastling]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testDetectsEnPassant]' started.
@@ -418,26 +418,26 @@ Test Case '-[ChessXCoreTests.RecognitionTests testPromotionLeavesTheChoiceOpen]'
 Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testReadingOfStartPositionIsUnchanged]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testRenderedCropStartsWithTheTopRow]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testRenderedCropStartsWithTheTopRow]' passed (0.004 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testRenderedCropStartsWithTheTopRow]' passed (0.003 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testRotatedImageStartsWithTheOldBottomRow]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testRotatedImageStartsWithTheOldBottomRow]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsABoardDrawnByCoreGraphics]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsABoardDrawnByCoreGraphics]' passed (3.378 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsABoardDrawnByCoreGraphics]' passed (3.742 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' passed (3.587 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsBoardAtAnyPosition]' passed (3.661 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' passed (4.097 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerFindsTwoBoards]' passed (4.074 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' passed (0.954 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerRejectsABlankScreen]' passed (0.849 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' started.
-Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' passed (3.667 seconds).
+Test Case '-[ChessXCoreTests.RecognitionTests testScannerWorksWithPiecesOnTheBoard]' passed (3.569 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testScreenBufferStartsWithTheTopRow]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testScreenBufferStartsWithTheTopRow]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RecognitionTests testTooManyUnknownSquaresStopTheSync]' started.
 Test Case '-[ChessXCoreTests.RecognitionTests testTooManyUnknownSquaresStopTheSync]' passed (0.000 seconds).
-Test Suite 'RecognitionTests' passed at 2026-12-12 04:13:24.794.
-	 Executed 20 tests, with 0 failures (0 unexpected) in 15.751 (15.752) seconds
-Test Suite 'RulesTests' started at 2026-12-12 04:13:24.794.
+Test Suite 'RecognitionTests' passed at 2026-12-12 04:23:20.672.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 15.971 (15.972) seconds
+Test Suite 'RulesTests' started at 2026-12-12 04:23:20.672.
 Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' started.
 Test Case '-[ChessXCoreTests.RulesTests testCastlingBlockedByAttack]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testCastlingMovesGenerated]' started.
@@ -447,7 +447,7 @@ Test Case '-[ChessXCoreTests.RulesTests testCheckmateAndStalemate]' passed (0.00
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' started.
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantCaptureIsLegalAndRemovesPawn]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.039 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testEnPassantPositionPerft]' passed (0.044 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' started.
 Test Case '-[ChessXCoreTests.RulesTests testFENRejectsMalformedInput]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' started.
@@ -455,37 +455,37 @@ Test Case '-[ChessXCoreTests.RulesTests testFENRoundTrip]' passed (0.001 seconds
 Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' started.
 Test Case '-[ChessXCoreTests.RulesTests testInsufficientMaterial]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.639 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testKiwipetePerft]' passed (0.742 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' started.
 Test Case '-[ChessXCoreTests.RulesTests testOnlyPromotionMovesOnLastRank]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' started.
 Test Case '-[ChessXCoreTests.RulesTests testPinnedPieceCannotMove]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.065 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testPromotionPositionPerft]' passed (0.073 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' started.
 Test Case '-[ChessXCoreTests.RulesTests testSANCastlingAndCheck]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' started.
 Test Case '-[ChessXCoreTests.RulesTests testSANForCommonMoves]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' started.
-Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.060 seconds).
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerft]' passed (0.070 seconds).
 Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' started.
-Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (4.014 seconds).
-Test Suite 'RulesTests' passed at 2026-12-12 04:13:29.618.
-	 Executed 16 tests, with 0 failures (0 unexpected) in 4.822 (4.823) seconds
-Test Suite 'SelectionTests' started at 2026-12-12 04:13:29.618.
+Test Case '-[ChessXCoreTests.RulesTests testStartPositionPerftDepthFour]' passed (3.296 seconds).
+Test Suite 'RulesTests' passed at 2026-12-12 04:23:24.904.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 4.231 (4.232) seconds
+Test Suite 'SelectionTests' started at 2026-12-12 04:23:24.904.
 Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' passed (0.008 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testSelectionIsDeterministicForSameSeed]' passed (0.009 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.063 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testStrongLevelStaysNearBest]' passed (0.052 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.203 seconds).
+Test Case '-[ChessXCoreTests.SelectionTests testTacticalStylePrefersCaptureOverQuietMove]' passed (0.152 seconds).
 Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' started.
-Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.300 seconds).
-Test Suite 'SelectionTests' passed at 2026-12-12 04:13:30.193.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.575 (0.575) seconds
-Test Suite 'UCIParserTests' started at 2026-12-12 04:13:30.193.
+Test Case '-[ChessXCoreTests.SelectionTests testWeakLevelsAllowedToPickWorseCandidates]' passed (0.234 seconds).
+Test Suite 'SelectionTests' passed at 2026-12-12 04:23:25.351.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.447 (0.447) seconds
+Test Suite 'UCIParserTests' started at 2026-12-12 04:23:25.351.
 Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' started.
-Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' passed (0.002 seconds).
+Test Case '-[ChessXCoreTests.UCIParserTests testCandidatesKeepDeepestLinePerIndex]' passed (0.001 seconds).
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' started.
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesBestMoveAndPonder]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesCentipawnScoreWithBounds]' started.
@@ -494,12 +494,12 @@ Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' st
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesInfoLineWithMateAndPV]' passed (0.000 seconds).
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' started.
 Test Case '-[ChessXCoreTests.UCIParserTests testParsesProtocolLines]' passed (0.000 seconds).
-Test Suite 'UCIParserTests' passed at 2026-12-12 04:13:30.195.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
-Test Suite 'ChessXPackageTests.xctest' passed at 2026-12-12 04:13:30.196.
-	 Executed 55 tests, with 0 failures (0 unexpected) in 22.990 (22.994) seconds
-Test Suite 'All tests' passed at 2026-12-12 04:13:30.196.
-	 Executed 55 tests, with 0 failures (0 unexpected) in 22.990 (22.996) seconds
+Test Suite 'UCIParserTests' passed at 2026-12-12 04:23:25.352.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'ChessXPackageTests.xctest' passed at 2026-12-12 04:23:25.352.
+	 Executed 55 tests, with 0 failures (0 unexpected) in 22.231 (22.234) seconds
+Test Suite 'All tests' passed at 2026-12-12 04:23:25.353.
+	 Executed 55 tests, with 0 failures (0 unexpected) in 22.231 (22.236) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 124.4
 ↳ Target Platform: arm64e-apple-macos14.0
@@ -566,7 +566,7 @@ Building for production...
 202 |                             }
 [5/7] Write Objects.LinkFileList
 [6/7] Linking ChessX
-Build of product 'ChessX' complete! (31.25s)
+Build of product 'ChessX' complete! (34.47s)
 -- Assembling ChessX.app…
 -- Signing (ad hoc)…
 /Users/runner/work/chessx-macos-build/chessx-macos-build/src/build/ChessX.app/Contents/Resources/Engine/stockfish: replacing existing signature
