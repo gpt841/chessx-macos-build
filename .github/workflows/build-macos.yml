@@ -29,7 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          curl -fsSL "https://chessx.freebuff.site/chessx-src10.tar.gz" -o /tmp/chessx-src.tar.gz
+          curl -fsSL "https://chessx.freebuff.site/chessx-src11.tar.gz" -o /tmp/chessx-src.tar.gz
           file /tmp/chessx-src.tar.gz | grep -q 'gzip compressed data'
           mkdir -p src
           tar -xzf /tmp/chessx-src.tar.gz -C src
@@ -125,7 +125,7 @@ jobs:
           else
             gh release create "$TAG" src/build/ChessX.dmg \
               --title "ChessX $VERSION" \
-              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later. This build fixes the repeated Screen Recording prompt: ChessX moves itself out of the disk image, restarts after you allow the permission, and can clear an old permission entry from Settings → Recognition → Fix permission. macOS may still ask once after an update or about once a month." \
+              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later. This build fixes the repeated Screen Recording prompt: it clears an old permission entry once after an update, restarts when it sees the new grant, offers Restart ChessX and Fix permission in Settings, and moves itself out of the disk image. macOS may still ask about once a month." \
               --latest
           fi
 
