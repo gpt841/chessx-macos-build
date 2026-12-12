@@ -29,7 +29,7 @@ jobs:
       - name: Download source
         run: |
           set -euo pipefail
-          curl -fsSL "https://chessx.freebuff.site/chessx-src11.tar.gz" -o /tmp/chessx-src.tar.gz
+          curl -fsSL "https://chessx.freebuff.site/chessx-src12.tar.gz" -o /tmp/chessx-src.tar.gz
           file /tmp/chessx-src.tar.gz | grep -q 'gzip compressed data'
           mkdir -p src
           tar -xzf /tmp/chessx-src.tar.gz -C src
@@ -38,6 +38,7 @@ jobs:
           test -f src/Resources/AppIcon.icns
           test -f src/Resources/Info.plist
           test -f src/Sources/ChessXCore/BoardScanner.swift
+          test -f src/Sources/ChessXCore/ScreenBitmap.swift
           test -f src/Sources/ChessX/App/PermissionRepair.swift
           test -f src/Sources/ChessX/App/PermissionWatcher.swift
           test -f src/Tests/ChessXCoreTests/RecognitionTests.swift
@@ -125,7 +126,7 @@ jobs:
           else
             gh release create "$TAG" src/build/ChessX.dmg \
               --title "ChessX $VERSION" \
-              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later. This build fixes the repeated Screen Recording prompt: it clears an old permission entry once after an update, restarts when it sees the new grant, offers Restart ChessX and Fix permission in Settings, and moves itself out of the disk image. macOS may still ask about once a month." \
+              --notes "ChessX for Apple silicon Macs. Requires macOS 14 or later. This build fixes board detection: the screen picture is now read the right way up, so the 8 by 8 board search can find your board anywhere on the screen. It also tells you when macOS sends a blank picture instead of your screen. Press Start, keep the whole board visible, and allow Screen Recording once." \
               --latest
           fi
 
